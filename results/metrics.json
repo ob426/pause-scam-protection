@@ -1,0 +1,373 @@
+{
+  "data_note": "ALL RESULTS ARE ON SYNTHETIC, ILLUSTRATIVE DATA. They are not evidence of real-world performance.",
+  "setup": {
+    "seed": 7,
+    "customers": 10000,
+    "customer_split": "60% train / 20% calibration / 20% test, split by customer",
+    "test_customers": 1984,
+    "test_payments": 125586,
+    "test_scam_payments": 516,
+    "test_scam_cases": 93,
+    "mean_test_payments_per_day": 1395.4,
+    "specialist_capacity_per_day": 8,
+    "capacity_share_of_daily_payments": 0.0057,
+    "router_thresholds": {
+      "warn": 0.05,
+      "pause": 0.25,
+      "hold": 0.6
+    }
+  },
+  "risk_models": {
+    "per_transaction_gbm": {
+      "features": 6,
+      "roc_auc": 0.997,
+      "average_precision": 0.639,
+      "recall_at_capacity": 0.581,
+      "precision_at_capacity": 0.417,
+      "ece_uncalibrated": 0.0303,
+      "ece_calibrated": 0.0012,
+      "brier_calibrated": 0.00217,
+      "lead_time": {
+        "cases": 93,
+        "cases_caught": 87,
+        "share_caught": 0.935,
+        "mean_lead_time_when_caught": 2.76,
+        "median_lead_time_when_caught": 2.0,
+        "share_caught_2plus_payments_before_final": 0.624
+      }
+    },
+    "sequence_logistic": {
+      "features": 17,
+      "roc_auc": 0.993,
+      "average_precision": 0.483,
+      "recall_at_capacity": 0.471,
+      "precision_at_capacity": 0.338,
+      "ece_uncalibrated": 0.0326,
+      "ece_calibrated": 0.0014,
+      "brier_calibrated": 0.0027,
+      "lead_time": {
+        "cases": 93,
+        "cases_caught": 84,
+        "share_caught": 0.903,
+        "mean_lead_time_when_caught": 2.05,
+        "median_lead_time_when_caught": 2.0,
+        "share_caught_2plus_payments_before_final": 0.516
+      }
+    },
+    "sequence_gbm": {
+      "features": 17,
+      "roc_auc": 0.999,
+      "average_precision": 0.885,
+      "recall_at_capacity": 0.7,
+      "precision_at_capacity": 0.501,
+      "ece_uncalibrated": 0.0135,
+      "ece_calibrated": 0.0012,
+      "brier_calibrated": 0.0011,
+      "lead_time": {
+        "cases": 93,
+        "cases_caught": 92,
+        "share_caught": 0.989,
+        "mean_lead_time_when_caught": 3.26,
+        "median_lead_time_when_caught": 3.0,
+        "share_caught_2plus_payments_before_final": 0.849
+      }
+    }
+  },
+  "sequence_vs_per_transaction": {
+    "recall_at_capacity_gain_pp": 11.9,
+    "mean_lead_time_gain_payments": 0.5
+  },
+  "calibration_by_group_sequence_gbm": {
+    "age_band=18-34": 0.0013,
+    "age_band=35-54": 0.0013,
+    "age_band=55-74": 0.0013,
+    "age_band=75+": 0.0009,
+    "channel=app": 0.0013,
+    "channel=web": 0.0013
+  },
+  "router_levels_sequence_gbm": {
+    "counts": {
+      "Proceed": {
+        "genuine_payments": 124364,
+        "scam_payments": 16
+      },
+      "Warn": {
+        "genuine_payments": 564,
+        "scam_payments": 59
+      },
+      "Pause": {
+        "genuine_payments": 107,
+        "scam_payments": 82
+      },
+      "Hold": {
+        "genuine_payments": 35,
+        "scam_payments": 359
+      }
+    },
+    "genuine_payments_interrupted_share": 0.0056,
+    "scam_payments_reaching_pause_or_hold_share": 0.855,
+    "holds_per_day_mean": 4.38,
+    "holds_per_day_max": 15
+  },
+  "example_explanation": {
+    "payment": {
+      "amount_gbp": 12908.38,
+      "payee_type": "individual",
+      "scam_payment_number": 7
+    },
+    "calibrated_score": 0.999,
+    "top_attributions": [
+      {
+        "feature": "days_since_payee_first_paid",
+        "log_odds_contribution": 9.419,
+        "reason": "This payee was only added recently"
+      },
+      {
+        "feature": "amount_vs_usual",
+        "log_odds_contribution": 7.345,
+        "reason": "A much larger payment than you usually make"
+      },
+      {
+        "feature": "log_amount",
+        "log_odds_contribution": 6.47,
+        "reason": "A larger payment than most"
+      },
+      {
+        "feature": "payments_to_payee_before",
+        "log_odds_contribution": 6.118,
+        "reason": "Repeated payments to a recently added payee"
+      }
+    ]
+  },
+  "fairness_audit": {
+    "definitions": {
+      "friction_rate": "share of genuine payments interrupted (Warn, Pause or Hold)",
+      "false_positive_rate": "share of genuine payments delayed (Pause or Hold)",
+      "rule": "each group's rate must be <= 1.25x the best-served group's rate",
+      "note": "group attributes are synthetic and never used as model features",
+      "caution": "false-positive ratios rest on small numbers of delayed payments per group (see genuine_payments_delayed), so they are noisy; a breach triggers review"
+    },
+    "age_band": {
+      "genuine_payments": {
+        "18-34": 40561,
+        "35-54": 44784,
+        "55-74": 31759,
+        "75+": 7966
+      },
+      "genuine_payments_delayed": {
+        "18-34": 50,
+        "35-54": 47,
+        "55-74": 38,
+        "75+": 7
+      },
+      "friction_rate": {
+        "18-34": {
+          "rate": 0.00537,
+          "ratio": 1.16,
+          "within_tolerance": true
+        },
+        "35-54": {
+          "rate": 0.00612,
+          "ratio": 1.32,
+          "within_tolerance": false
+        },
+        "55-74": {
+          "rate": 0.00557,
+          "ratio": 1.2,
+          "within_tolerance": true
+        },
+        "75+": {
+          "rate": 0.00464,
+          "ratio": 1.0,
+          "within_tolerance": true
+        }
+      },
+      "false_positive_rate": {
+        "18-34": {
+          "rate": 0.00123,
+          "ratio": 1.4,
+          "within_tolerance": false
+        },
+        "35-54": {
+          "rate": 0.00105,
+          "ratio": 1.19,
+          "within_tolerance": true
+        },
+        "55-74": {
+          "rate": 0.0012,
+          "ratio": 1.36,
+          "within_tolerance": false
+        },
+        "75+": {
+          "rate": 0.00088,
+          "ratio": 1.0,
+          "within_tolerance": true
+        }
+      }
+    },
+    "channel": {
+      "genuine_payments": {
+        "app": 97629,
+        "web": 27441
+      },
+      "genuine_payments_delayed": {
+        "app": 106,
+        "web": 36
+      },
+      "friction_rate": {
+        "app": {
+          "rate": 0.00565,
+          "ratio": 1.01,
+          "within_tolerance": true
+        },
+        "web": {
+          "rate": 0.00561,
+          "ratio": 1.0,
+          "within_tolerance": true
+        }
+      },
+      "false_positive_rate": {
+        "app": {
+          "rate": 0.00109,
+          "ratio": 1.0,
+          "within_tolerance": true
+        },
+        "web": {
+          "rate": 0.00131,
+          "ratio": 1.21,
+          "within_tolerance": true
+        }
+      }
+    },
+    "all_groups_within_tolerance": false
+  },
+  "robustness_tactic_shift": {
+    "shift": "scams escalate less steeply (x5-10 rather than x15-45), with longer gaps, mostly via crypto exchanges and with lower receiving-account risk",
+    "rule": "recall at capacity may fall by at most 10 percentage points",
+    "per_transaction_gbm": {
+      "recall_standard": 0.581,
+      "recall_shifted": 0.376,
+      "drop_pp": 20.5,
+      "within_10pp": false
+    },
+    "sequence_logistic": {
+      "recall_standard": 0.471,
+      "recall_shifted": 0.228,
+      "drop_pp": 24.3,
+      "within_10pp": false
+    },
+    "sequence_gbm": {
+      "recall_standard": 0.7,
+      "recall_shifted": 0.626,
+      "drop_pp": 7.4,
+      "within_10pp": true
+    }
+  },
+  "tactic_model": {
+    "cases": {
+      "train": 1800,
+      "validation": 600,
+      "test": 600
+    },
+    "abstention_threshold": 0.548,
+    "target_coverage": 0.7,
+    "test_coverage": 0.71,
+    "macro_f1_at_target_coverage": 0.779,
+    "macro_f1_full_coverage": 0.762,
+    "per_tactic_f1_when_answering": {
+      "high_returns": 0.871,
+      "false_broker": 0.667,
+      "fake_dashboard": 0.724,
+      "time_pressure": 0.975,
+      "coaching": 0.661
+    },
+    "simulated_specialist_kappa": {
+      "high_returns": 0.637,
+      "false_broker": 0.723,
+      "fake_dashboard": 0.713,
+      "time_pressure": 0.753,
+      "coaching": 0.786
+    },
+    "kappa_note": "specialist labels simulated with 7% random disagreement; kappa reflects that assumption, not real agreement",
+    "go_live_rule": "macro-F1 >= 0.6 at 70% coverage and kappa > 0.6",
+    "passes_go_live_rule_on_synthetic_data": true,
+    "coverage_curve": [
+      {
+        "coverage": 0.3,
+        "macro_f1": 0.83,
+        "confidence_threshold": 0.637
+      },
+      {
+        "coverage": 0.35,
+        "macro_f1": 0.818,
+        "confidence_threshold": 0.624
+      },
+      {
+        "coverage": 0.4,
+        "macro_f1": 0.815,
+        "confidence_threshold": 0.608
+      },
+      {
+        "coverage": 0.45,
+        "macro_f1": 0.811,
+        "confidence_threshold": 0.598
+      },
+      {
+        "coverage": 0.5,
+        "macro_f1": 0.804,
+        "confidence_threshold": 0.59
+      },
+      {
+        "coverage": 0.55,
+        "macro_f1": 0.794,
+        "confidence_threshold": 0.578
+      },
+      {
+        "coverage": 0.6,
+        "macro_f1": 0.785,
+        "confidence_threshold": 0.567
+      },
+      {
+        "coverage": 0.65,
+        "macro_f1": 0.781,
+        "confidence_threshold": 0.557
+      },
+      {
+        "coverage": 0.7,
+        "macro_f1": 0.779,
+        "confidence_threshold": 0.549
+      },
+      {
+        "coverage": 0.75,
+        "macro_f1": 0.779,
+        "confidence_threshold": 0.542
+      },
+      {
+        "coverage": 0.8,
+        "macro_f1": 0.774,
+        "confidence_threshold": 0.532
+      },
+      {
+        "coverage": 0.85,
+        "macro_f1": 0.77,
+        "confidence_threshold": 0.523
+      },
+      {
+        "coverage": 0.9,
+        "macro_f1": 0.766,
+        "confidence_threshold": 0.516
+      },
+      {
+        "coverage": 0.95,
+        "macro_f1": 0.764,
+        "confidence_threshold": 0.508
+      },
+      {
+        "coverage": 1.0,
+        "macro_f1": 0.762,
+        "confidence_threshold": 0.501
+      }
+    ]
+  },
+  "runtime_seconds": 42.5
+}

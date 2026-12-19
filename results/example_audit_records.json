@@ -1,0 +1,238 @@
+[
+  {
+    "schema_version": "audit-v1",
+    "decision_id": "81fd0334-05c5-5a83-a022-ecebaab25f6c",
+    "synthetic_date": "2026-03-06",
+    "payment_id": "DEMO-PM0043",
+    "customer_ref": "DEMO-0001",
+    "amount_gbp": 250.0,
+    "payee": "TradeMax (fictional firm)",
+    "model_versions": {
+      "risk": "risk-sequence-gbm-v0.1",
+      "tactic": "tactic-gbm-v0.1",
+      "tactic_model_live": true,
+      "warnings": "warnings-v0.1",
+      "fallback_rules": null
+    },
+    "risk_score": 0.0233,
+    "thresholds": {
+      "warn": 0.05,
+      "pause": 0.25,
+      "hold": 0.6
+    },
+    "level_from_score": "Proceed",
+    "pause_questions_asked": false,
+    "answers": null,
+    "answer_effect": null,
+    "final_level": "Proceed",
+    "decided_by": "no interruption",
+    "payment_status": "paid",
+    "tactic_inference": null,
+    "warning_id": null,
+    "reasons_shown": [],
+    "top_attributions": [
+      {
+        "feature": "days_since_payee_first_paid",
+        "log_odds_contribution": 6.117
+      },
+      {
+        "feature": "log_amount",
+        "log_odds_contribution": 3.085
+      },
+      {
+        "feature": "payee_investment",
+        "log_odds_contribution": 2.469
+      }
+    ],
+    "fallback_used": false,
+    "fallback_reason": null,
+    "tactic_model_error": null,
+    "data_note": "SYNTHETIC prototype decision; not a real customer or payment"
+  },
+  {
+    "schema_version": "audit-v1",
+    "decision_id": "6c121c55-f998-543f-88ff-a7e1a4959fdc",
+    "synthetic_date": "2026-03-13",
+    "payment_id": "DEMO-PM0050",
+    "customer_ref": "DEMO-0001",
+    "amount_gbp": 900.0,
+    "payee": "TradeMax (fictional firm)",
+    "model_versions": {
+      "risk": "risk-sequence-gbm-v0.1",
+      "tactic": "tactic-gbm-v0.1",
+      "tactic_model_live": true,
+      "warnings": "warnings-v0.1",
+      "fallback_rules": null
+    },
+    "risk_score": 0.1481,
+    "thresholds": {
+      "warn": 0.05,
+      "pause": 0.25,
+      "hold": 0.6
+    },
+    "level_from_score": "Warn",
+    "pause_questions_asked": false,
+    "answers": null,
+    "answer_effect": null,
+    "final_level": "Warn",
+    "decided_by": "customer",
+    "payment_status": "awaiting customer: continue or cancel",
+    "tactic_inference": {
+      "abstained": false,
+      "tactics": [
+        "fake_dashboard",
+        "high_returns",
+        "false_broker"
+      ],
+      "confidence": 0.583
+    },
+    "warning_id": "W-FAKE-DASHBOARD",
+    "reasons_shown": [
+      "This payee was only added recently",
+      "Signs of: fake profit dashboard"
+    ],
+    "top_attributions": [
+      {
+        "feature": "days_since_payee_first_paid",
+        "log_odds_contribution": 7.695
+      },
+      {
+        "feature": "log_amount",
+        "log_odds_contribution": 4.483
+      },
+      {
+        "feature": "growth_vs_last_to_payee",
+        "log_odds_contribution": 3.363
+      }
+    ],
+    "fallback_used": false,
+    "fallback_reason": null,
+    "tactic_model_error": null,
+    "data_note": "SYNTHETIC prototype decision; not a real customer or payment"
+  },
+  {
+    "schema_version": "audit-v1",
+    "decision_id": "4219634e-d2fa-5b19-9f5f-a4370bea9196",
+    "synthetic_date": "2026-03-20",
+    "payment_id": "DEMO-PM0058",
+    "customer_ref": "DEMO-0001",
+    "amount_gbp": 2500.0,
+    "payee": "TradeMax (fictional firm)",
+    "model_versions": {
+      "risk": "risk-sequence-gbm-v0.1",
+      "tactic": "tactic-gbm-v0.1",
+      "tactic_model_live": true,
+      "warnings": "warnings-v0.1",
+      "fallback_rules": null
+    },
+    "risk_score": 0.3636,
+    "thresholds": {
+      "warn": 0.05,
+      "pause": 0.25,
+      "hold": 0.6
+    },
+    "level_from_score": "Pause",
+    "pause_questions_asked": true,
+    "answers": {
+      "can_withdraw": "not_sure",
+      "told_to_keep_secret": "no"
+    },
+    "answer_effect": null,
+    "final_level": "Pause",
+    "decided_by": "customer",
+    "payment_status": "awaiting customer after a short wait: continue, wait, call or contest",
+    "tactic_inference": {
+      "abstained": false,
+      "tactics": [
+        "false_broker",
+        "high_returns",
+        "fake_dashboard"
+      ],
+      "confidence": 0.656
+    },
+    "warning_id": "W-FALSE-BROKER",
+    "reasons_shown": [
+      "This payee was only added recently",
+      "Signs of: false claim to be a regulated broker"
+    ],
+    "top_attributions": [
+      {
+        "feature": "days_since_payee_first_paid",
+        "log_odds_contribution": 8.406
+      },
+      {
+        "feature": "amount_vs_usual",
+        "log_odds_contribution": 5.204
+      },
+      {
+        "feature": "log_amount",
+        "log_odds_contribution": 4.754
+      }
+    ],
+    "fallback_used": false,
+    "fallback_reason": null,
+    "tactic_model_error": null,
+    "data_note": "SYNTHETIC prototype decision; not a real customer or payment"
+  },
+  {
+    "schema_version": "audit-v1",
+    "decision_id": "9ee73922-319c-5678-8150-c2f9bbfeb125",
+    "synthetic_date": "2026-03-27",
+    "payment_id": "DEMO-PM0063",
+    "customer_ref": "DEMO-0001",
+    "amount_gbp": 8000.0,
+    "payee": "TradeMax (fictional firm)",
+    "model_versions": {
+      "risk": "risk-sequence-gbm-v0.1",
+      "tactic": "tactic-gbm-v0.1",
+      "tactic_model_live": true,
+      "warnings": "warnings-v0.1",
+      "fallback_rules": null
+    },
+    "risk_score": 0.84,
+    "thresholds": {
+      "warn": 0.05,
+      "pause": 0.25,
+      "hold": 0.6
+    },
+    "level_from_score": "Hold",
+    "pause_questions_asked": false,
+    "answers": null,
+    "answer_effect": null,
+    "final_level": "Hold",
+    "decided_by": "fraud specialist",
+    "payment_status": "held for a fraud specialist (target: decision within 2 hours)",
+    "tactic_inference": {
+      "abstained": false,
+      "tactics": [
+        "false_broker",
+        "high_returns",
+        "fake_dashboard"
+      ],
+      "confidence": 0.583
+    },
+    "warning_id": "W-FALSE-BROKER",
+    "reasons_shown": [
+      "This payee was only added recently",
+      "Signs of: false claim to be a regulated broker"
+    ],
+    "top_attributions": [
+      {
+        "feature": "days_since_payee_first_paid",
+        "log_odds_contribution": 9.094
+      },
+      {
+        "feature": "amount_vs_usual",
+        "log_odds_contribution": 6.657
+      },
+      {
+        "feature": "payments_to_payee_before",
+        "log_odds_contribution": 5.462
+      }
+    ],
+    "fallback_used": false,
+    "fallback_reason": null,
+    "tactic_model_error": null,
+    "data_note": "SYNTHETIC prototype decision; not a real customer or payment"
+  }
+]
